@@ -1,0 +1,54 @@
+[
+ {
+  "id": "wifi",
+  "goal": "Open Settings, go to the Wi-Fi page and report the name of the connected network.",
+  "expect": [
+   "{wifi}"
+  ],
+  "expect_re": []
+ },
+ {
+  "id": "ios_version",
+  "goal": "Find this iPhone's iOS version in Settings and report it.",
+  "expect": [
+   "{ios}"
+  ]
+ },
+ {
+  "id": "storage",
+  "goal": "In Settings, find how much iPhone storage is used and how much is available, and report both numbers.",
+  "expect": [
+   "GB"
+  ],
+  "expect_re": [
+   "\\b\\d{1,4}(?:\\.\\d+)? [GT]B\\b.*\\b\\d{2,4} [GT]B\\b",
+   "\\d{1,4}(?:\\.\\d+)? [GT]B (?:is |are )?(?:still )?(?:available|free)|(?:available|free)[^.]*\\d{1,4}(?:\\.\\d+)? [GT]B"
+  ]
+ },
+ {
+  "id": "calculator",
+  "goal": "Open the Calculator app, clear it, compute 1234 x 5678 by tapping the calculator's keys, and report the result shown.",
+  "expect": [
+   "7006652",
+   "7,006,652"
+  ],
+  "expect_any": true
+ },
+ {
+  "id": "safari",
+  "goal": "Open Safari, go to example.com and report the page's main heading.",
+  "expect": [
+   "documentation examples"
+  ]
+ },
+ {
+  "id": "battery",
+  "goal": "In Settings, find the battery's Maximum Capacity percentage (Battery Health) and report it.",
+  "expect": [
+   "%"
+  ],
+  "expect_re": [
+   "\\b(?:[5-9]\\d|100)%"
+  ]
+ }
+]

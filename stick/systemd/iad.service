@@ -1,0 +1,17 @@
+[Unit]
+Description=OpenStick iPhone agent daemon (HID + frames)
+# After usb-gadget.service so that at boot the up script takes the UDC from the stock "dual" gadget, not the reverse.
+After=bluetooth.service usb-gadget.service usb-gadget.target
+
+[Service]
+# IAD_TOKEN lives in /etc/iad.env (root only, created by deploy.sh).
+EnvironmentFile=-/etc/iad.env
+Environment=IAD_BACKEND=usb IAD_POINTER=abs PYTHONDONTWRITEBYTECODE=1
+ExecStartPre=/bin/sh -c '[ "$IAD_BACKEND" != usb ] || sh /home/user/iad-extra/gadget/ia-gadget.sh up'
+ExecStart=/home/user/iad/.venv/bin/iad --backend ${IAD_BACKEND} --pointer ${IAD_POINTER}
+ExecStopPost=/bin/sh -c '[ "$IAD_BACKEND" != usb ] || sh /home/user/iad-extra/gadget/ia-gadget.sh down'
+Restart=on-failure
+RestartSec=2
+
+[Install]
+WantedBy=multi-user.target

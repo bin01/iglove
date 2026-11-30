@@ -1,0 +1,32 @@
+name: ci
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  mac:
+    runs-on: macos-15
+    defaults:
+      run:
+        working-directory: mac/iglove
+    steps:
+      - uses: actions/checkout@v7
+      - uses: astral-sh/setup-uv@v10.4.0
+      - run: uv sync
+      - run: uv run ruff check .
+      - run: uv run pyright iglove
+      - run: uv run pytest -q
+
+  stick:
+    runs-on: ubuntu-24.04
+    defaults:
+      run:
+        working-directory: stick/iad
+    steps:
+      - uses: actions/checkout@v7
+      - uses: astral-sh/setup-uv@v10.4.0
+      - run: uv sync
+      - run: uv run ruff check .
+      - run: uv run pytest -q

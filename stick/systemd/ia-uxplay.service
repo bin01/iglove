@@ -1,0 +1,20 @@
+[Unit]
+Description=AirPlay mirror receiver for the iPhone agent (frames to /run/ia)
+Wants=network-online.target
+After=network-online.target avahi-daemon.service
+
+[Service]
+User=user
+RuntimeDirectory=ia
+RuntimeDirectoryMode=0755
+# IA_PIN (the Screen Mirroring code) lives in /etc/ia-uxplay.env, created by deploy.sh.
+EnvironmentFile=/etc/ia-uxplay.env
+# Frames are scaled on the stick to the size agents see (589x1280), so the Mac neither downloads nor re-encodes
+# a larger image; 10 fps lets "the screen is still" be detected sooner.
+ExecStart=/usr/bin/uxplay -n "iGlove" -nh -pin ${IA_PIN} -reg -fps 10 -s 720x1560 -as 0 -avdec -nc \
+  -vs "videoscale ! video/x-raw,width=589,height=1280 ! jpegenc quality=75 ! multifilesink location=/run/ia/frame-%%05d.jpg max-files=4"
+Restart=on-failure
+RestartSec=2
+
+[Install]
+WantedBy=multi-user.target
